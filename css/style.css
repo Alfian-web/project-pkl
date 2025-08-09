@@ -1,0 +1,432 @@
+@font-face {
+  font-family: "Inter Variable";
+  src: url("/fonts/Inter/Inter-VariableFont_opsz\,wght.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+}
+
+body {
+  font-family: "Inter Variable", sans-serif;
+}
+
+.navbar-keren {
+  background-color: #fbfeff !important;
+  border-bottom: 2px solid black;
+}
+
+.nav-link {
+  color: black;
+  font-size: 17px !important;
+  font-weight: 900;
+  position: relative;
+  text-decoration: none;
+  padding: 8px 12px;
+  display: inline-block;
+  transition: color 0.3s ease;
+  letter-spacing: 0.1ch;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 0;
+  background-color: #4a8bdf;
+  transition: width 0.3s ease;
+}
+
+.nav-link:hover::after,
+.nav-link:focus::after {
+  width: 100%;
+}
+
+.nav-link:hover,
+.nav-link:focus {
+  color: #4a8bdf;
+}
+
+.navbar-nav {
+  display: flex;
+  gap: 25px;
+  margin-right: 5rem !important;
+}
+
+@media (max-width: 768px) {
+  .nav-link {
+    font-size: 15px !important;
+    padding: 12px 16px;
+  }
+  .navbar-nav {
+    text-align: center;
+  }
+  .navbar-brand {
+    padding-top: var(--bs-navbar-brand-padding-y);
+    padding-bottom: var(--bs-navbar-brand-padding-y);
+    margin-right: var(--bs-navbar-brand-margin-end);
+    font-size: var(--bs-navbar-brand-font-size);
+    color: var(--bs-navbar-brand-color);
+    text-decoration: none;
+    white-space: nowrap;
+    margin-left: 3rem;
+  }
+  .menu-btn {
+    display: block;
+  }
+}
+
+@media (max-width: 991.98px) {
+  #navbarNav {
+    display: none !important;
+  }
+  ul.navbar-nav li a {
+    display: block;
+    padding: 10px 0;
+    color: black;
+    text-decoration: none;
+    font-size: 1.15rem;
+    border-bottom: 1px solid #eee;
+    transition: color 0.3s ease;
+    text-align: left;
+  }
+}
+
+.navbar-toggler-icon {
+  background-image: url("/svg/burger-menu-svgrepo-com.svg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  width: 50px !important;
+  height: 50px !important;
+  transition: background-image 0.3s ease, filter 0.3s ease;
+}
+
+.navbar-toggler-icon:hover {
+  background-image: url("/svg/svgviewer-output.svg");
+  width: 40px !important;
+  height: 40px !important;
+  transition: background-image 0.3s ease, width 0.3s ease, height 0.3s ease;
+}
+
+.navbar-toggler {
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background: none !important;
+  margin-right: 1rem;
+}
+
+.btn-close {
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.offcanvas {
+  background: rgba(255, 255, 255, 0.7);
+  border-top-left-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: none;
+  color: #000;
+  overflow: visible;
+  transition: background 0.3s ease;
+}
+
+.offcanvas:hover {
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.search-bar form.d-flex {
+  display: flex;
+  align-items: center;
+}
+
+.search-bar form input[type="search"] {
+  flex: 1;
+}
+
+.search-bar form button.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.375rem 0.75rem;
+}
+
+.navbar-toggler,
+.search-bar form button.btn {
+  cursor: pointer;
+}
+
+/* Heo Section */
+/* Hero Section Styles */
+#hero {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: white;
+  display: flex;
+  align-items: center;
+  background: transparent;
+}
+
+/* Background bergerak halus naik turun */
+.floating-background {
+  position: absolute;
+  inset: 0;
+  background: url("/img/cover.jpg") no-repeat center center/cover;
+  filter: brightness(0.5);
+  animation: floatUpDown 3s ease-in-out infinite;
+  z-index: 0;
+}
+
+@keyframes floatUpDown {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+.container {
+  position: relative;
+  z-index: 10;
+  max-width: 1200px;
+  width: 100%;
+  padding-left: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.hero-text {
+  max-width: 650px;
+  animation: slideInLeft 1s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  opacity: 0;
+}
+
+.hero-text h1 {
+  font-size: 70px;
+  font-weight: 700;
+  line-height: 1.3;
+  margin-bottom: 1.5rem;
+  text-shadow: 0 2px 8px rgb(0 0 0 / 0.95);
+  white-space: normal;
+}
+
+.hero-text p {
+  font-size: 1.25rem;
+  margin-bottom: 2rem;
+  opacity: 0;
+  animation: fadeInUp 1s 0.8s forwards;
+  text-shadow: 0 1px 6px rgb(0 0 0 / 0.85);
+  white-space: normal;
+}
+
+.btn-primary {
+  background: linear-gradient(45deg, #007bff, #00a8ff);
+  border: none;
+  transition: background 0.3s ease;
+  font-size: 1.2rem;
+  padding: 0.75rem 2rem;
+  box-shadow: 0 4px 15px rgb(0 168 255 / 0.4);
+  cursor: pointer;
+  user-select: none;
+}
+.btn-primary:hover,
+.btn-primary:focus {
+  background: linear-gradient(45deg, #00a8ff, #007bff);
+  box-shadow: 0 6px 20px rgb(0 168 255 / 0.7);
+}
+
+/* Container ornamen */
+#ornaments {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none; /* default disabled, individual ornaments enable */
+  overflow: visible;
+}
+
+/* Base style ornament */
+.ornament {
+  position: absolute;
+  opacity: 0.75;
+  cursor: grab;
+  user-select: none;
+  filter: drop-shadow(0 0 4px #00a8ffcc);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  pointer-events: auto;
+}
+
+.ornament:active {
+  cursor: grabbing;
+}
+
+/* Hover effect */
+.ornament:hover {
+  transform: scale(1.8);
+  opacity: 1;
+  filter: drop-shadow(0 0 10px #00a8ffee);
+}
+
+/* Shapes and icons */
+
+/* Circle */
+.ornament-circle {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #00a8ffcc;
+}
+
+/* Square */
+.ornament-square {
+  width: 20px;
+  height: 20px;
+  background: #007bffcc;
+  border-radius: 3px;
+}
+
+/* Triangle */
+.ornament-triangle {
+  width: 0;
+  height: 0;
+  border-left: 14px solid transparent;
+  border-right: 14px solid transparent;
+  border-bottom: 20px solid #00a8ffcc;
+  background: transparent;
+}
+
+/* Electricity icon: simple zigzag line using SVG background */
+.ornament-electricity {
+  width: 30px;
+  height: 30px;
+  background: url("../images/electricity_icon.svg") no-repeat center center;
+  background-size: contain;
+}
+
+/* Wifi icon with arcs using CSS */
+.ornament-wifi {
+  width: 30px;
+  height: 30px;
+  position: relative;
+}
+.ornament-wifi::before,
+.ornament-wifi::after,
+.ornament-wifi div {
+  content: "";
+  position: absolute;
+  border: 3px solid transparent;
+  border-bottom-color: #00a8ffcc;
+  border-radius: 50%;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  mix-blend-mode: screen;
+}
+.ornament-wifi::before {
+  width: 30px;
+  height: 30px;
+}
+.ornament-wifi::after {
+  width: 20px;
+  height: 20px;
+  bottom: 5px;
+}
+.ornament-wifi div {
+  width: 10px;
+  height: 10px;
+  bottom: 10px;
+  border-bottom-color: #00cfffcc;
+}
+
+/* TV icon: rectangular box with antenna */
+.ornament-tv {
+  width: 40px;
+  height: 25px;
+  background: #007bffcc;
+  border-radius: 5px;
+  position: relative;
+  box-shadow: 0 0 8px #00a8ffbb;
+}
+.ornament-tv::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 10px;
+  width: 4px;
+  height: 10px;
+  background: #00a8ffcc;
+  border-radius: 2px;
+  transform: rotate(-20deg);
+}
+.ornament-tv::after {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 26px;
+  width: 4px;
+  height: 10px;
+  background: #00a8ffcc;
+  border-radius: 2px;
+  transform: rotate(20deg);
+}
+
+/* Antenna icon: vertical line with waves */
+.ornament-antenna {
+  width: 10px;
+  height: 30px;
+  background: #00a8ffcc;
+  border-radius: 3px;
+  position: relative;
+  box-shadow: 0 0 6px #00a8ffbb;
+}
+.ornament-antenna::before {
+  content: "";
+  position: absolute;
+  top: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 22px;
+  height: 22px;
+  border: 3px solid #00a8ffcc;
+  border-radius: 50%;
+  animation: spinAntenna 4s linear infinite;
+}
+
+@keyframes spinAntenna {
+  0% {
+    transform: translateX(-50%) rotate(0deg);
+  }
+  100% {
+    transform: translateX(-50%) rotate(360deg);
+  }
+}
+
+/* Text animations */
+@keyframes slideInLeft {
+  0% {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
